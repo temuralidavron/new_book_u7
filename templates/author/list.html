@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<table class="table">
+<a href="{% url 'book:author-create' %}">Create</a>
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">First name</th>
+      <th scope="col">Last name</th>
+      <th scope="col">age</th>
+      <th scope="col">detail</th>
+
+    </tr>
+  </thead>
+    {% for author in authors %}
+
+  <tbody>
+    <tr>
+      <th scope="row">{{ author.pk }}</th>
+      <td>{{ author.first_name }}</td>
+      <td>{{ author.last_name }}</td>
+      <td>{{ author.age }}</td>
+      <td><a href="{% url 'book:author-detail' author.pk %}">detail</a></td>
+
+
+
+  {% endfor %}
+
+
+
+  </tbody>
+</table>
+
+{% include "book/page.html" with page_obj=page_obj %}
+
+
+{% endblock%}

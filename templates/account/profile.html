@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Bu mening profilim </h2>
+
+<p><strong>Username</strong>:{{ profile.user.username }}</p>
+<p><strong>Role</strong>:{{ profile.user.role }}</p>
+<p><strong>Phone</strong>:{{ profile.user.phone }}</p>
+<p><strong>Age</strong>:{{ profile.user.age }}</p>
+<p><strong>Bio</strong>:{{ profile.bio }}</p>
+{% if profile.avatar %}
+      <img src="{{ profile.avatar.url }}" alt="bu rasm" width="200px">
+{% endif %}
+
+<a href="{% url  'account:profile-edit' %}">Edit</a>
+{% endblock %}
